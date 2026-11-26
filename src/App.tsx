@@ -1482,9 +1482,9 @@ function App() {
     <p>{t('learnDaily')}</p>
   </div>
 
-  <div className={`flag-letters flag-letters-${studyLanguage}`}>
-    {LANGUAGE_WELCOME[studyLanguage].initials}
-  </div>
+  <div className={`flag-letters flag-letters-${studyLanguage} flag-${studyLanguage}`}>
+  {LANGUAGE_WELCOME[studyLanguage].initials}
+</div>
 </section>
             )}
 

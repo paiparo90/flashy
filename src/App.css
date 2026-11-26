@@ -240,9 +240,18 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   font-size: clamp(65px, 11vw, 110px);
   line-height: 1;
   font-weight: 800;
-  letter-spacing: -9px;
+  letter-spacing: -0px;
   color: transparent;
-  background: linear-gradient(
+  background: var(--flag-gradient);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.12));
+  user-select: none;
+}
+.flag-letters-es {
+  --flag-gradient: linear-gradient(
     to bottom,
     #AA151B 0%,
     #AA151B 25%,
@@ -251,13 +260,41 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     #AA151B 75%,
     #AA151B 100%
   );
+}
+
+/* UK FLAG INSIDE EN LETTERS */
+
+.flag-letters-en {
+  background: linear-gradient(
+    to bottom,
+    #012169 0%,
+    #012169 25%,
+    #FFFFFF 20%,
+    #FFFFFF 40%,
+    #C8102E 40%,
+    #C8102E 60%,
+    #FFFFFF 60%,
+    #FFFFFF 75%,
+    #012169 70%,
+    #012169 100%
+  );
+
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,.12));
-  user-select: none;
 }
 
+.flag-letters-bg {
+  --flag-gradient: linear-gradient(
+    to bottom,
+    #FFFFFF 0%,
+    #FFFFFF 33.33%,
+    #00966E 33.33%,
+    #00966E 66.66%,
+    #D62612 66.66%,
+    #D62612 100%
+  );
+}
 /* BUTTONS */
 
 .primary-button {
