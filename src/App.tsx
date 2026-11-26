@@ -1351,7 +1351,7 @@ function App() {
   </h1>
   <h2>{setupT('adventure')}</h2>
   <p>{setupT('welcomeText')}</p>
-</div>дай 
+</div>
             <div className="onboarding-divider">
               <span /><Globe2 size={15} /><span />
             </div>
