@@ -40,7 +40,11 @@ const LANGUAGE_LABELS: Record<Language, string> = {
   en: 'English',
   es: 'Español',
 }
-
+const LANGUAGE_WELCOME: Record<Language, { greeting: string; initials: string }> = {
+  bg: { greeting: 'ЗДРАВЕЙ!', initials: 'BG' },
+  en: { greeting: 'HELLO!', initials: 'EN' },
+  es: { greeting: '¡HOLA!', initials: 'ES' },
+}
 const CATEGORY_TRANSLATIONS: Record<string, Record<Language, string>> = {
   'Основни и ежедневни думи': {
     bg: 'Основни и ежедневни думи',
@@ -1314,7 +1318,7 @@ function App() {
 
               <div className="onboarding-speech onboarding-speech-left">
                 <MessageCircle size={15} />
-                <span>¡Hola!</span>
+                <span>{LANGUAGE_WELCOME[setupInterface].greeting}</span>
               </div>
               <div className="onboarding-speech onboarding-speech-right">
                 <span>Hello!</span>
@@ -1336,12 +1340,18 @@ function App() {
             </div>
 
             <div className="onboarding-welcome">
-              <span className="eyebrow">{setupT('welcome')}</span>
-              <h1>Hola!</h1>
-              <h2>{setupT('adventure')}</h2>
-              <p>{setupT('welcomeText')}</p>
-            </div>
-
+  <span className="eyebrow">{setupT('welcome')}</span>
+  <h1>
+    {setupInterface === 'bg'
+      ? 'ЗДРАВЕЙ!'
+      : setupInterface === 'en'
+        ? 'HELLO!'
+        : setupInterface === 'es'?'¡HOLA!':'HELLO!'
+    }
+  </h1>
+  <h2>{setupT('adventure')}</h2>
+  <p>{setupT('welcomeText')}</p>
+</div>дай 
             <div className="onboarding-divider">
               <span /><Globe2 size={15} /><span />
             </div>
@@ -1457,15 +1467,25 @@ function App() {
         {activeSection === 'learn' && (
           <>
             {!isLearning && (
-              <section className="welcome-card">
-                <div className="welcome-decoration" aria-hidden="true">{studyLanguage.toUpperCase()}</div>
-                <div className="welcome-content">
-                  <span className="eyebrow">¡HOLA!</span>
-                  <h1>{t('hello')}</h1>
-                  <p>{t('learnDaily')}</p>
-                </div>
-                <div className="flag-letters">{studyLanguage.toUpperCase()}</div>
-              </section>
+             <section className="welcome-card">
+  <div className="welcome-decoration" aria-hidden="true">
+    {studyLanguage.toUpperCase()}
+  </div>
+
+  <div className="welcome-content">
+    <span className="eyebrow">
+      {LANGUAGE_WELCOME[interfaceLanguage].greeting}
+    </span>
+
+    <h1>{t('hello')}</h1>
+
+    <p>{t('learnDaily')}</p>
+  </div>
+
+  <div className={`flag-letters flag-letters-${studyLanguage}`}>
+    {LANGUAGE_WELCOME[studyLanguage].initials}
+  </div>
+</section>
             )}
 
             {!isLearning && (
